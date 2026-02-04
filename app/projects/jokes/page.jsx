@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { suspense } from 'react';
 
 const projects = () => {
     const [randomJokes, setRandomJokes] = useState({});
@@ -16,6 +17,7 @@ const projects = () => {
         fetchJoke();
     }, []);
   return (
+    <suspense fallback={<div>Loading...</div>}>
      <div className="min-h-screen bg-linear-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full border-2 border-amber-200">
         <div className="text-center">
@@ -23,6 +25,7 @@ const projects = () => {
           <h2 className="text-2xl font-bold text-gray-800 mb-6">
             Random Jokes Generator
           </h2>
+          
           <div className="space-y-4">
             <p className="text-lg text-gray-700 font-medium">
               {randomJokes.setup}
@@ -60,8 +63,10 @@ const projects = () => {
             <div className="mt-6 text-sm text-gray-500">Joke ID: 431</div>
           </div>
         </div>
+        
       </div>
     </div>
+    </suspense>
   );
 }
 export default projects;
